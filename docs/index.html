@@ -116,7 +116,7 @@ footer { margin-top: 72px; font: 0.78rem var(--mono); color: var(--muted); }
     </tbody>
   </table>
   </div>
-  <p>I didn't expect caching to decide it. Sonnet cached the prompts (about 2,000 tokens each), so once the app is busy most calls pay a tenth of the input price. Haiku cached none of its 20 calls. I found out why afterwards: Anthropic won't cache a Haiku 4.5 prompt under 4,096 tokens, and it doesn't tell you. So it's only cheaper when the app is quiet. Break-even is roughly 19 cached calls in 20.</p>
+  <p>I didn't expect caching to decide it. Sonnet cached the prompts (about 2,000 tokens each), so once the app is busy most calls pay a tenth of the input price. Haiku cached none of its 20 calls. I found out why afterwards: Haiku 4.5's minimum cacheable prompt is 4,096 tokens (Sonnet's is 1,024). It's in the docs, but the API returns no error when it skips caching, so I hadn't noticed. So it's only cheaper when the app is quiet. Break-even is roughly 19 cached calls in 20.</p>
   <p>Haiku was twice as fast. On two steps, though, it asked several questions at once and skipped a line the prompt requires. I recommended keeping Sonnet and trialling Haiku on one step, then checking real spend after a week.</p>
   <p>Newer Claude models have come out since, so these exact numbers are dated. The test reruns on any model, and the caching catch is worth checking again on every new one.</p>
   <p>Before that I audited the product's safety guardrails across its 18 model routes, closed four gaps, and pinned the fixes with a 70-case test set of distress phrasings, from explicit to indirect to harmless.</p>
