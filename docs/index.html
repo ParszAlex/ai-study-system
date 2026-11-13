@@ -3,95 +3,55 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>How I Work With AI</title>
-<meta name="description" content="Alex Parszewski: how I build software and learn with AI agents, with the evidence.">
+<title>Alex Parszewski</title>
+<meta name="description" content="Things I've built by directing AI agents, with the files and numbers behind them.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <style>
 :root {
-  --bg: #fbfaf7;
-  --fg: #1d1d1b;
-  --muted: #5f5d57;
-  --rule: #e2dfd7;
-  --panel: #f2efe8;
-  --accent: #2f5d50;
-  --code-bg: #f2efe8;
-  --quote: #2f5d50;
+  --bg: #f6f5f1; --fg: #191917; --muted: #6b6963; --rule: #dcd9d0;
+  --panel: #ecebe5; --mark: #b4471f;
+  --mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+  --sans: "IBM Plex Sans", system-ui, "Segoe UI", sans-serif;
 }
 @media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #161715;
-    --fg: #e8e6e1;
-    --muted: #a19e96;
-    --rule: #2f302c;
-    --panel: #1f201d;
-    --accent: #8cc4b0;
-    --code-bg: #1f201d;
-    --quote: #8cc4b0;
-  }
+  :root { --bg: #121211; --fg: #e9e7e1; --muted: #98958d; --rule: #2a2a27; --panel: #1b1b19; --mark: #e8855c; }
 }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
-body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--fg);
-  font: 17px/1.6 Georgia, "Iowan Old Style", "Times New Roman", serif;
-}
-main { max-width: 720px; margin: 0 auto; padding: 48px 16px 64px; }
-h1, h2, h3, nav, .meta, table, figcaption, footer, .label {
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-}
-h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 8px; }
-h2 { font-size: 1.35rem; margin: 56px 0 12px; padding-top: 16px; border-top: 1px solid var(--rule); }
-h3 { font-size: 1.05rem; margin: 28px 0 8px; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 16.5px/1.65 var(--sans); }
+main { max-width: 680px; margin: 0 auto; padding: 56px 16px 72px; }
+a { color: inherit; text-decoration-color: var(--mark); text-underline-offset: 3px; }
+a:hover { color: var(--mark); }
+h1 { font: 500 1.05rem/1.3 var(--mono); margin: 0; }
+.intro { font-size: 1.2rem; line-height: 1.5; margin: 18px 0 14px; }
+.links { font: 0.85rem var(--mono); color: var(--muted); display: flex; flex-wrap: wrap; gap: 4px 16px; }
+section { margin-top: 64px; }
+h2 { font: 500 0.8rem var(--mono); color: var(--muted); letter-spacing: 0.04em; text-transform: uppercase; margin: 0 0 6px; }
+h3 { font-size: 1.45rem; line-height: 1.3; font-weight: 600; margin: 0 0 16px; }
 p { margin: 0 0 14px; }
-a { color: var(--accent); text-underline-offset: 2px; }
-.lede { font-size: 1.1rem; color: var(--muted); margin-bottom: 16px; }
-nav { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 0.95rem; }
-.num, td.n { font-family: ui-monospace, "SF Mono", Consolas, monospace; font-variant-numeric: tabular-nums; font-size: 0.92em; }
-pre {
-  background: var(--code-bg);
-  border: 1px solid var(--rule);
-  border-radius: 6px;
-  padding: 14px 16px;
-  overflow-x: auto;
-  font: 0.85rem/1.5 ui-monospace, "SF Mono", Consolas, monospace;
-}
-.principles { list-style: none; padding: 0; margin: 0; }
-.principles li { padding: 12px 0; border-bottom: 1px solid var(--rule); }
-.principles li:last-child { border-bottom: 0; }
-.principles strong { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; display: block; }
-blockquote {
-  margin: 0 0 14px;
-  padding: 10px 16px;
-  border-left: 3px solid var(--quote);
-  background: var(--panel);
-  font-size: 0.95rem;
-}
-blockquote .label { font-size: 0.8rem; color: var(--muted); display: block; margin-bottom: 2px; }
-figure { margin: 20px 0; }
-figure img { width: 100%; height: auto; border-radius: 6px; border: 1px solid var(--rule); display: block; }
-figcaption { font-size: 0.85rem; color: var(--muted); margin-top: 6px; }
-ol.loop { padding-left: 22px; }
-.result {
-  background: var(--panel);
-  border: 1px solid var(--rule);
-  border-radius: 6px;
-  padding: 14px 16px;
-  margin: 18px 0;
-}
-.result .big { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 1.6rem; font-weight: 700; font-variant-numeric: tabular-nums; }
-.caveat { font-size: 0.9rem; color: var(--muted); margin: 0; }
-.table-wrap { overflow-x: auto; margin: 16px 0; }
+.n { font-family: var(--mono); font-size: 0.93em; }
+pre { font: 0.8rem/1.6 var(--mono); background: var(--panel); padding: 14px 16px; overflow-x: auto; margin: 18px 0; border-radius: 4px; }
+pre .c { color: var(--muted); }
+.rule { border-left: 2px solid var(--mark); padding: 2px 0 2px 14px; margin: 0 0 16px; font: 0.86rem/1.6 var(--mono); }
+.rule b { font-weight: 500; color: var(--mark); }
+figure { margin: 22px 0; }
+figure img { display: block; width: 100%; height: auto; border-radius: 4px; }
+figure.tall img { max-width: 380px; }
+figcaption { font: 0.78rem var(--mono); color: var(--muted); margin-top: 8px; }
+.score { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; margin: 22px 0 6px; }
+.score .big { font: 500 2.6rem/1 var(--mono); }
+.small { font-size: 0.88rem; color: var(--muted); }
+.table-wrap { overflow-x: auto; margin: 18px 0; }
 table { border-collapse: collapse; width: 100%; font-size: 0.9rem; }
-th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--rule); vertical-align: top; }
-th { font-weight: 600; }
-td.n, th.n { text-align: right; white-space: nowrap; }
-footer { margin-top: 56px; padding-top: 16px; border-top: 1px solid var(--rule); font-size: 0.85rem; color: var(--muted); }
-@media (max-width: 480px) {
-  body { font-size: 16px; }
-  h1 { font-size: 1.6rem; }
-  main { padding-top: 32px; }
-}
+th, td { text-align: left; padding: 7px 8px 7px 0; border-bottom: 1px solid var(--rule); }
+th { font: 500 0.75rem var(--mono); color: var(--muted); }
+td.v, th.v { text-align: right; font-family: var(--mono); white-space: nowrap; }
+ul { padding-left: 20px; margin: 0 0 14px; }
+li { margin-bottom: 6px; }
+footer { margin-top: 72px; font: 0.78rem var(--mono); color: var(--muted); }
+@media (max-width: 480px) { .intro { font-size: 1.08rem; } h3 { font-size: 1.25rem; } }
 </style>
 </head>
 <body>
@@ -99,137 +59,99 @@ footer { margin-top: 56px; padding-top: 16px; border-top: 1px solid var(--rule);
 
 <header>
   <h1>Alex Parszewski</h1>
-  <p class="lede">I build software by directing AI agents, then reviewing, testing and shipping what they produce. This page shows how, with the evidence.</p>
-  <nav>
-    <a href="https://github.com/ParszAlex/ai-study-system">GitHub: ai-study-system</a>
+  <p class="intro">I'm a Computing and Maths student at Stirling. I don't hand-write much code. I build by directing AI agents, then read, test and ship what they make. Here's some of it, with the files and numbers behind it.</p>
+  <div class="links">
+    <a href="https://github.com/ParszAlex/ai-study-system">github</a>
     <a href="mailto:alexparsz@icloud.com">alexparsz@icloud.com</a>
-  </nav>
+    <a href="#tutor">tutor</a>
+    <a href="#models">models</a>
+    <a href="#open">open-weight</a>
+    <a href="#room">room</a>
+  </div>
 </header>
 
-<section id="how">
-  <h2>How I work</h2>
-  <ul class="principles">
-    <li>
-      <strong>Plan with the model before building.</strong>
-      I talk a big task through first: the options, the trade-offs, what done looks like. For my room model I compared Three.js against Blender before any code was written, then set the end goal and the real measurements the model had to match.
-    </li>
-    <li>
-      <strong>Use a fresh instance as the reviewer.</strong>
-      A long chat drifts towards agreeing with me. So I take the plan to a new instance with no stake in it. When I planned my internship search, the second chat found weak points the first had accepted, including the timing of application deadlines and a weak portfolio idea.
-    </li>
-    <li>
-      <strong>Check claims against the primary source.</strong>
-      A model told me tickets for a gig were still on sale. The official site said sold out. I trust the source, and I treat a confident answer as a claim to check.
-    </li>
-    <li>
-      <strong>Pick the model and the effort for the job, and watch the cost.</strong>
-      A cheaper model is only cheaper if it does the job and the bill agrees. The <a href="#models">model comparison below</a> shows a case where the cheaper model would have cost more.
-    </li>
-  </ul>
-</section>
-
 <section id="tutor">
-  <h2>Case study: an adaptive AI tutor</h2>
-  <p>I built a tutor for my third-year module on ordinary and partial differential equations. Claude gathered the lecture notes and tutorial sheets I had access to on Canvas. The tutor then keeps its own files, which it writes and updates as we work. The full write-up and a reusable template are in the <a href="https://github.com/ParszAlex/ai-study-system#readme">repo README</a>.</p>
+  <h2>01 · Study</h2>
+  <h3>A maths tutor that remembers how I learn</h3>
+  <p>Long chats with a model go bad. They get slow, forget the early instructions and start agreeing with you. New chats fix that, but they start from zero and repeat the mistakes you corrected yesterday.</p>
+  <p>So the tutor for my differential equations module keeps its memory in files. Claude pulled the lecture notes and tutorial sheets I had on Canvas into a project, and the tutor writes and maintains everything in <code>claude/</code>:</p>
+<pre>claude/
+├── how-alex-learns.md          <span class="c"># 8.1 kB, read first, every chat</span>
+├── ct2-progress.md             <span class="c"># ticked off after each topic</span>
+├── ct2-scope-and-plan.md
+├── handover-2026-10-08.md      <span class="c"># where the last session stopped</span>
+├── handover-2026-11-13.md
+└── project-instructions-ct2.md</pre>
+  <p>Every new chat reads the profile, then the progress file, then the newest handover. Its first message is one line on where we are and one small step.</p>
+  <p>The profile is the part that matters. Whenever a fresh chat does something that doesn't work for me, I tell it, and it writes the fix down as a dated rule with what I said. There are thirteen so far. Four of them, copied straight from the file:</p>
 
-  <h3>The files</h3>
-<pre>MATU9LB project
-├── MATU9LB/                     folder linked from my PC
-├── claude/                      written and maintained by the tutor
-│   ├── how-alex-learns.md       8.1 kB learning profile
-│   ├── ct2-progress.md          progress tracker, updated per item
-│   ├── ct2-scope-and-plan.md
-│   ├── handover-2026-10-08.md
-│   ├── handover-2026-11-13.md
-│   └── project-instructions-ct2.md
-├── SectionA1-A3 (PDF)           lecture notes
-├── Tutorial A1-A3 (PDF)         tutorial sheets
-└── Tutorial A1-A3 (Markdown)    Markdown versions</pre>
+  <div class="rule"><b>1.</b> FIRST MESSAGE of a new chat: one line saying where we are, then ONE tiny step. No re-derivation, no worked example dump, no recap of last session. (12 Nov 12:07: first message re-showed a 4-line derivation plus a new question; he said "you've went too fast, I don't think you really read how Alex learns".)</div>
+  <div class="rule"><b>3.</b> SHORT. Under about 8 lines of prose per message. One idea. He said "there's so much text on the screen, I'm losing focus" and "you've sort of said too much yap again".</div>
+  <div class="rule"><b>11.</b> NO REDOING whole questions. Redoing becomes memory, not learning. Fixing a single line inside an attempt is fine; for practice always give a FRESH question.</div>
+  <div class="rule"><b>13.</b> (13 Nov) Don't show a chart that differs from what he should draw. The chart tool joins points with straight lines; a 5-point chart then "draw it smooth on paper" read to him as the tutor being wrong. Use many points (21) or no chart.</div>
 
-  <h3>How a session starts</h3>
-  <p>Chats share no memory. So every new chat reads three files in order: the learning profile, then the progress tracker, then the newest handover. It picks up from the newest handover.</p>
+  <p>It also keeps the analogies that clicked, a log of the slips I keep making, a six-line layout for heat-equation exam answers, and a note that I dictate, so "close" probably means cos.</p>
 
   <figure>
-    <img src="img/tutor-files.png" alt="The project's file panel showing the claude folder, next to the start of the learning profile titled How to tutor Alex." loading="lazy" width="1150" height="758">
-    <figcaption>The tutor's files and the opening of its learning profile.</figcaption>
+    <img src="img/tutor-files.png" alt="The Claude project's file panel with the claude folder open, next to the learning profile titled How to tutor Alex." loading="lazy" width="1150" height="758">
+    <figcaption>The real project, 13 Nov 2026.</figcaption>
   </figure>
 
-  <h3>Rules that came from my corrections</h3>
-  <p>The profile has a section headed "HARD RULES (every fresh chat has broken these in its first few messages; Alex has had to correct it every time)". Each rule was added after a session got it wrong. Four of the thirteen, verbatim:</p>
-
-  <blockquote><span class="label">Rule 1</span>FIRST MESSAGE of a new chat: one line saying where we are, then ONE tiny step. No re-derivation, no worked example dump, no recap of last session. (12 Nov 12:07: first message re-showed a 4-line derivation plus a new question; he said "you've went too fast, I don't think you really read how Alex learns".)</blockquote>
-
-  <blockquote><span class="label">Rule 3</span>SHORT. Under about 8 lines of prose per message. One idea. He said "there's so much text on the screen, I'm losing focus" and "you've sort of said too much yap again".</blockquote>
-
-  <blockquote><span class="label">Rule 11</span>NO REDOING whole questions. Redoing becomes memory, not learning. Fixing a single line inside an attempt is fine; for practice always give a FRESH question.</blockquote>
-
-  <blockquote><span class="label">Rule 13</span>(13 Nov) Don't show a chart that differs from what he should draw. The chart tool joins points with straight lines; a 5-point chart then "draw it smooth on paper" read to him as the tutor being wrong. Use many points (21) or no chart.</blockquote>
-
-  <h3>The teaching loop</h3>
-  <p>One new idea per message, in this order, all short:</p>
-  <ol class="loop">
-    <li>Core idea, two or three lines, linked to something I already know.</li>
-    <li>One analogy that matches the actual maths.</li>
-    <li>One tiny worked example, every line shown.</li>
-    <li>One small question of the same shape. Then it stops and waits.</li>
-  </ol>
-  <p>The profile also logs my recurring slips, the analogies that worked, a six-line exam layout for heat-equation questions, and a note that I use speech-to-text, so it corrects garbled numbers.</p>
-
-  <div class="result">
-    <div class="big">100%</div>
-    <p>Class Test 1, with the tutor. Class Test 2 result due in December.</p>
-    <p class="caveat">One student, one module. This is not a controlled study.</p>
-  </div>
+  <div class="score"><span class="big">100%</span><span>Class Test 1. Class Test 2 result due December.</span></div>
+  <p class="small">One student, one module, so it proves nothing on its own. The write-up and a template you can copy are in the <a href="https://github.com/ParszAlex/ai-study-system#readme">repo</a>.</p>
 </section>
 
 <section id="models">
-  <h2>Choosing a model with numbers</h2>
-  <p>At WikiFlow I work on an LLM coaching product. Every step ran on Claude Sonnet 4.6. I tested whether some lighter steps could move to Haiku 4.5. That meant 40 calls on the product's real prompts, through its own code, costing 14 cents.</p>
-
+  <h2>02 · Work</h2>
+  <h3>The cheaper model would have cost more</h3>
+  <p>At WikiFlow I work on an LLM coaching product that runs every step on Claude Sonnet 4.6. I wanted to know if the lighter steps could move to Haiku 4.5, so I ran both on the product's real prompts, through its own code. 40 calls, 14 cents.</p>
   <div class="table-wrap">
   <table>
-    <thead>
-      <tr><th></th><th class="n">All Sonnet 4.6</th><th class="n">Mix with Haiku 4.5</th></tr>
-    </thead>
+    <thead><tr><th></th><th class="v">all Sonnet</th><th class="v">with Haiku</th></tr></thead>
     <tbody>
-      <tr><td>Cost per completed user journey, busy app (cache warm)</td><td class="n">$0.71</td><td class="n">$0.75</td></tr>
-      <tr><td>Cost per completed user journey, quiet app (cache cold)</td><td class="n">$1.10</td><td class="n">$0.88</td></tr>
-      <tr><td>Average reply time, light steps</td><td class="n">2.6 s</td><td class="n">1.2 s</td></tr>
-      <tr><td>Light steps where replies kept the prompt's rules</td><td class="n">4 of 4</td><td class="n">2 of 4</td></tr>
+      <tr><td>Cost per user journey, busy</td><td class="v">$0.71</td><td class="v">$0.75</td></tr>
+      <tr><td>Cost per user journey, quiet</td><td class="v">$1.10</td><td class="v">$0.88</td></tr>
+      <tr><td>Reply time, light steps</td><td class="v">2.6 s</td><td class="v">1.2 s</td></tr>
+      <tr><td>Light steps that kept the prompt's rules</td><td class="v">4 / 4</td><td class="v">2 / 4</td></tr>
     </tbody>
   </table>
   </div>
-
-  <p>The surprise was caching. The light prompts are about <span class="num">1,750</span> to <span class="num">2,100</span> tokens. Sonnet cached them, so repeat calls paid a tenth of the input price. Haiku cached none of its 20 calls and paid full price every time. So the cheaper model only saves money when the app is quiet. The break-even is about <span class="num">19</span> warm calls in every <span class="num">20</span>.</p>
-  <p>Recommendation: don't switch yet. Trial Haiku on one of the two steps where it held up, then read real spend per step after a week.</p>
-
-  <h3>Guardrails</h3>
-  <p>I also audited the safety guardrails across all <span class="num">18</span> model routes and closed four gaps. The fixes are pinned by a <span class="num">70</span>-case evaluation set: <span class="num">29</span> explicit, <span class="num">10</span> indirect and <span class="num">31</span> benign phrasings.</p>
+  <p>Caching was what I didn't expect. Sonnet cached the prompts (about 2,000 tokens each), so once the app is busy most calls pay a tenth of the input price. Haiku cached none of its 20 calls. Haiku only wins when the app is quiet; the break-even is roughly 19 cached calls in 20.</p>
+  <p>Haiku was also twice as fast, but on two steps it asked several questions at once and skipped a line the prompt requires. I recommended keeping Sonnet and trialling Haiku on one step, then checking real spend after a week.</p>
+  <p>Before that I audited the product's safety guardrails across its 18 model routes, closed four gaps, and pinned the fixes with a 70-case test set of distress phrasings, from explicit to indirect to harmless.</p>
 </section>
 
-<section id="self-hosted">
-  <h2>Running models myself</h2>
-  <p>I started on my own RTX 2080 with <span class="num">8 GB</span> of VRAM. Larger models did not fit, and the ones that did were slow and lost the thread. I moved to rented A40 and A6000 GPUs on RunPod, from about <span class="num">£0.50</span> an hour, running open-weight Qwen 27B through Ollama and Open WebUI. I use it to learn about model security (prompt injection, guardrails) and to compare open-weight models with hosted ones.</p>
-  <p>What it taught me:</p>
+<section id="open">
+  <h2>03 · Next</h2>
+  <h3>Going much cheaper with open-weight models</h3>
+  <p>Sonnet against Haiku only compares two prices from one company. Open-weight models like Qwen, DeepSeek and Kimi are priced far lower per token, and I can run them myself. I already do: I started on my RTX 2080 (8 GB of VRAM, too small and too slow), then moved to rented A40 and A6000 GPUs on RunPod, from about £0.50 an hour, running Qwen 27B through Ollama and Open WebUI.</p>
+  <p>The next test reruns the same 40 calls against open-weight models, two ways:</p>
   <ul>
-    <li>VRAM decides what you can run. Parameter count and quantisation decide whether it fits.</li>
-    <li>A rented GPU is paid by the hour, an API by the token. Which is cheaper depends on how much you use it.</li>
-    <li>Open-weight models give you control over where the data goes and what the model will do.</li>
+    <li>through hosted APIs that charge per token, and</li>
+    <li>on a rented GPU, where the bill is per hour whether anyone uses the app or not.</li>
   </ul>
+  <p>What I'll measure is the same as before: cost per user journey, and whether the replies keep the prompt's rules. The safety steps stay on the strongest model unless something else matches it on the 70-case test. For a coaching product holding personal stories, where the data goes matters as much as the price, so that's part of the comparison too.</p>
 </section>
 
 <section id="room">
-  <h2>A 3D model of my room</h2>
-  <figure>
-    <img src="img/room-render.jpg" alt="Photorealistic render of the desk in the room model: two monitors, one showing the room itself in Blender, a keyboard and a PC." loading="lazy" width="1440" height="900">
-    <figcaption>Rendered in Blender with Cycles from the agent-built model.</figcaption>
+  <h2>04 · Side project</h2>
+  <h3>My room, rebuilt by an agent</h3>
+  <figure class="tall">
+    <img src="img/room.jpg" alt="Night-time render of the room model: a desk with two glowing monitors, one showing the room itself in Blender, shelves above and a chair in front." width="720" height="1280">
+    <figcaption>A render, not a photo. Blender, Cycles, night lighting.</figcaption>
   </figure>
-  <p>I directed an agent that studied accommodation tour footage and my photos, then built my room to its measured dimensions. It produced an in-browser Three.js model and a Python script of about <span class="num">1,000</span> lines that rebuilds the room in Blender and renders it with Cycles. Next I want to simulate how heat spreads through the room with the heat equation, then airflow with Navier-Stokes, which ties it to my maths degree.</p>
+  <p>Before anything was built I talked it through with Claude: Three.js or Blender, what "done" looks like, which measurements matter. Then an agent worked from tour footage and my photos, and built the room to my real measurements (the desk is 80 cm). It made an in-browser Three.js model and a Python script, about 1,000 lines, that rebuilds the room in Blender and renders it.</p>
+  <p>Next I want to simulate heat spreading through the room with the heat equation, which is the same maths my tutor drilled me on.</p>
 </section>
 
-<footer>
-  Last updated November 2026.
-</footer>
+<section id="habits">
+  <h2>05 · Habits</h2>
+  <h3>Two things I do every time</h3>
+  <p>When a plan matters, I take it to a fresh chat. A long chat starts agreeing with me; a new one has no stake in it. The fresh chat that reviewed my internship plan pointed out that application deadlines were already closing while I was planning to build first.</p>
+  <p>I check confident answers against the source. A model told me tickets for a gig were still on sale. The official site said sold out.</p>
+</section>
+
+<footer>Last updated November 2026.</footer>
 
 </main>
 </body>
