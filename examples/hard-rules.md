@@ -1,6 +1,6 @@
 # Hard rules, from `claude/how-alex-learns.md`
 
-Transcribed from the live MATU9LB project on 13 November 2026. The heading is the tutor's own: every fresh chat broke these early on, and each was added after I corrected it.
+Copied from the live MATU9LB project on 13 November 2026. The heading below is the tutor's own wording. Each rule went in after a fresh chat broke it and I corrected it.
 
 > HARD RULES (every fresh chat has broken these in its first few messages; Alex has had to correct it every time)
 

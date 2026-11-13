@@ -1,18 +1,18 @@
 # An AI tutor that remembers how I learn
 
-A Claude project that tutors me through a third-year maths module (MATU9LB, Ordinary and Partial Differential Equations, University of Stirling). Chats in a Claude project share no memory, so the tutor keeps its own memory as files: a learning profile, a progress tracker and dated handovers. Every new chat reads them first and carries on from where the last one stopped.
+This is a Claude project that tutors me through MATU9LB, the third-year Ordinary and Partial Differential Equations module at the University of Stirling. Chats in a Claude project share no memory, so the tutor keeps its memory in files: a learning profile, a progress tracker and dated handovers. Every new chat reads them first and picks up where the last one stopped.
 
-**Result:** 100% on Class Test 1. The Class Test 2 result is due in December. This is one student and one module, so it isn't a controlled study.
+I got 100% on Class Test 1. The Class Test 2 result is due in December. That's one student on one module, so it isn't a controlled study and doesn't prove much on its own.
 
-This repo has the write-up, a reusable template, and real excerpts from the live project.
+The repo has the write-up, a template you can copy, and real excerpts from the live project.
 
 ![The project's context: the claude/ folder the tutor maintains, and the learning profile](docs/img/tutor-files.png)
 
 ## The problem
 
-A long tutoring chat drifts. It gets slower, forgets early instructions, and starts agreeing with me. A fresh chat fixes that but starts from zero: it re-explains things I already know, uses notation I haven't seen yet, and breaks the same rules I corrected yesterday.
+Long tutoring chats drift. They get slower, forget early instructions and start agreeing with me. A fresh chat fixes that but starts from zero. It re-explains things I already know and uses notation I haven't seen yet. It also breaks the rules I corrected the day before.
 
-I wanted fresh chats that behave like the same tutor.
+I wanted fresh chats that act like the same tutor.
 
 ## How it works
 
@@ -31,28 +31,28 @@ MATU9LB (Claude project)
 └── 3 tutorial PDFs, plus a Markdown version of each
 ```
 
-**Setup.** Claude, working in my browser through Claude in Chrome, gathered the lecture notes and tutorial sheets I had access to on Canvas and converted the tutorials to Markdown so they read cleanly.
+To set it up, Claude worked in my browser through Claude in Chrome. It pulled the lecture notes and tutorial sheets I had access to on Canvas, and converted the tutorials to Markdown so they read cleanly.
 
-**Session start.** Every new chat reads, in order:
+Every new chat reads these, in order:
 
 1. `how-alex-learns.md`, the whole file, hard rules first
 2. `ct2-progress.md`
 3. the newest `handover-*.md`
 
-Its first message is one line saying where we are, then one small step.
+Its first message is one line on where we are, then one small step.
 
-**Session end.** The tutor ticks off the progress file after each finished item and writes a dated handover with what's done, what's in progress, the exact next step, and anything it has prepared, such as a mock test with its answers.
+The tutor ticks off the progress file after each finished item. At the end of a session it writes a dated handover: what's done, what's in progress, the exact next step, and anything it has prepared, like a mock test with answers.
 
 ## The learning profile
 
-`how-alex-learns.md` is titled "How to tutor Alex (the method that got 100/100 on CT1)". The tutor keeps it, I correct it. It holds:
+`how-alex-learns.md` is titled "How to tutor Alex (the method that got 100/100 on CT1)". The tutor writes it and I correct it. It has:
 
-- **Hard rules.** Each one was added when a fresh chat broke it and I corrected it, so many are dated and quote what I said.
-- **A fixed teaching loop:** core idea in 2 to 3 lines, one analogy that matches the maths, one tiny worked example, then one question of the same shape. Stop and wait.
-- **An exam layout:** six numbered lines for every heat-equation question, written the way I will write them in the test.
-- **Analogies that landed:** for example "paint jars": jar *n* holds sin(*nπx/l*), and the coefficient *Bₙ* is how many scoops.
-- **A log of my recurring slips,** such as dropping a minus when combining terms, or writing u(x,0) on the line where u(x,t) belongs.
-- **A speech-to-text note.** I dictate, so "cos" arrives as "close" and 48 as 40. The tutor corrects for that and doesn't mark it as a mistake.
+- the hard rules. Each one went in after a fresh chat broke it and I corrected it, so a lot of them are dated and quote what I said
+- a fixed teaching loop: core idea in 2 to 3 lines, one analogy that fits the maths, one tiny worked example, one question of the same shape, then stop and wait
+- six numbered lines for every heat-equation question, laid out the way I'll write them in the test
+- analogies that landed, e.g. "paint jars": jar *n* holds sin(*nπx/l*), and the coefficient *Bₙ* is how many scoops
+- a log of slips I keep making, like dropping a minus when combining terms, or writing u(x,0) on the line where u(x,t) belongs
+- a note that I dictate. "cos" turns up as "close" and 48 as 40, and the tutor fixes that itself instead of marking it wrong
 
 Four of the thirteen hard rules, word for word from the live file:
 
@@ -66,31 +66,30 @@ Four of the thirteen hard rules, word for word from the live file:
 
 All thirteen are in [examples/hard-rules.md](examples/hard-rules.md).
 
-## Why it works (my reading)
+## Why I think it works
 
-- **The tutor's memory lives in files.** A new chat starts clean, and the files make it the same tutor.
-- **Corrections compound.** A rule I state once gets written down with the date and my words, so I don't have to correct the same thing twice. Each rule means one less thing I have to correct by hand.
-- **The tutor is held to exam conditions.** Wrong answers get marked like an exam: the first error, what it costs, and no silent fix.
-- **The progress file stops me guessing.** I can see what's left and roughly how long it'll take.
+A new chat starts clean, and the files turn it back into the same tutor. The bigger win is that I only have to correct something once. It gets written down with the date and my words, and every chat after that reads it.
+
+It also marks wrong answers like an exam would: the first error, what it costs, and no quiet fix. And with the progress file I can see what's left and roughly how long it'll take, so I'm not guessing.
 
 ## What I'd change
 
-- Share the profile across modules. Each module has its own project, but most of the hard rules are about how I learn, so they carry over. [template/](template/) is the start of that.
-- Track results per module, so the claim rests on more than one test.
+- Share the profile across modules. Each module has its own project, but most of the hard rules are about how I learn, so they'd carry over. [template/](template/) is the start of that.
+- Track results per module, so this rests on more than one test.
 
 ## Use it yourself
 
-[template/](template/) has a starter version: project instructions, an empty learning profile with the same sections, a progress tracker and a handover format. Create a Claude project, add your course materials, paste in the instructions, and let the tutor fill in the rest as you correct it.
-
-## Licence
-
-The template is MIT-licensed. The images and write-up are © Alex Parszewski.
+[template/](template/) has a starter version: project instructions, an empty learning profile with the same sections, a progress tracker and a handover format. Make a Claude project, add your course materials, paste in the instructions, and let the tutor fill in the rest as you correct it.
 
 ## What's not here
 
 The lecture notes and tutorial sheets belong to the University of Stirling, so they aren't in this repo. Everything in [examples/](examples/) was written by the tutor or by me.
 
+## Licence
+
+The template is MIT-licensed. The images and write-up are © Alex Parszewski.
+
 ## Also
 
-- [How I work with AI](https://parszalex.github.io/ai-study-system/): model choices, cost and the other projects.
-- Built by Alex Parszewski, Computing Science and Mathematics, University of Stirling, graduating 2028.
+- [How I work with AI](https://parszalex.github.io/ai-study-system/): model choices and cost, plus my other projects.
+- Alex Parszewski, Computing Science and Mathematics, University of Stirling, graduating 2028.

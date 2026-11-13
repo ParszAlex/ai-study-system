@@ -59,7 +59,7 @@ footer { margin-top: 72px; font: 0.78rem var(--mono); color: var(--muted); }
 
 <header>
   <h1>Alex Parszewski</h1>
-  <p class="intro">I'm a Computing and Maths student at Stirling. I don't hand-write much code. I build by directing AI agents, then read, test and ship what they make. Here's some of it, with the files and numbers behind it.</p>
+  <p class="intro">I'm a third-year Computing Science and Maths student at Stirling. I don't hand-write much code. I direct AI agents like Claude Code, then read, test and ship what they make. This page is a few of those things, with the files and numbers.</p>
   <div class="links">
     <a href="https://github.com/ParszAlex/ai-study-system">github</a>
     <a href="mailto:alexparsz@icloud.com">alexparsz@icloud.com</a>
@@ -73,7 +73,7 @@ footer { margin-top: 72px; font: 0.78rem var(--mono); color: var(--muted); }
 <section id="tutor">
   <h2>01 · Study</h2>
   <h3>A maths tutor that remembers how I learn</h3>
-  <p>Long chats with a model go bad. They get slow, forget the early instructions and start agreeing with you. New chats fix that, but they start from zero and repeat the mistakes you corrected yesterday.</p>
+  <p>Long chats with a model go bad. They get slow, forget the early instructions and start agreeing with you. A new chat fixes that, but it starts from zero and makes the mistakes you corrected yesterday.</p>
   <p>So the tutor for my differential equations module keeps its memory in files. Claude pulled the lecture notes and tutorial sheets I had on Canvas into a project, and the tutor writes and maintains everything in <code>claude/</code>:</p>
 <pre>claude/
 ├── how-alex-learns.md          <span class="c"># 8.1 kB, read first, every chat</span>
@@ -83,7 +83,7 @@ footer { margin-top: 72px; font: 0.78rem var(--mono); color: var(--muted); }
 ├── handover-2026-11-13.md
 └── project-instructions-ct2.md</pre>
   <p>Every new chat reads the profile, then the progress file, then the newest handover. Its first message is one line on where we are and one small step.</p>
-  <p>The profile is the part that matters. Whenever a fresh chat does something that doesn't work for me, I tell it, and it writes the fix down as a dated rule with what I said. There are thirteen so far. Four of them, copied straight from the file:</p>
+  <p>The profile does most of the work. When a fresh chat does something that doesn't work for me, I say so, and it writes the fix down as a dated rule with my words in it. Thirteen so far. Here are four, copied straight from the file:</p>
 
   <div class="rule"><b>1.</b> FIRST MESSAGE of a new chat: one line saying where we are, then ONE tiny step. No re-derivation, no worked example dump, no recap of last session. (12 Nov 12:07: first message re-showed a 4-line derivation plus a new question; he said "you've went too fast, I don't think you really read how Alex learns".)</div>
   <div class="rule"><b>3.</b> SHORT. Under about 8 lines of prose per message. One idea. He said "there's so much text on the screen, I'm losing focus" and "you've sort of said too much yap again".</div>
@@ -98,13 +98,13 @@ footer { margin-top: 72px; font: 0.78rem var(--mono); color: var(--muted); }
   </figure>
 
   <div class="score"><span class="big">100%</span><span>Class Test 1. Class Test 2 result due December.</span></div>
-  <p class="small">One student, one module, so it proves nothing on its own. The write-up and a template you can copy are in the <a href="https://github.com/ParszAlex/ai-study-system#readme">repo</a>.</p>
+  <p class="small">That's one student on one module, so on its own it doesn't prove much. The write-up and a template you can copy are in the <a href="https://github.com/ParszAlex/ai-study-system#readme">repo</a>.</p>
 </section>
 
 <section id="models">
   <h2>02 · Work</h2>
-  <h3>The cheaper model would have cost more</h3>
-  <p>At WikiFlow I work on an LLM coaching product that runs every step on Claude Sonnet 4.6. I wanted to know if the lighter steps could move to Haiku 4.5, so I ran both on the product's real prompts, through its own code. 40 calls, 14 cents.</p>
+  <h3>The cheaper model cost more once the app was busy</h3>
+  <p>At WikiFlow I work on an LLM coaching product that runs every step on Claude Sonnet 4.6. I wanted to know if the lighter steps could move to Haiku 4.5, so I ran both on the product's real prompts, through its own code. It took 40 calls and cost 14 cents.</p>
   <div class="table-wrap">
   <table>
     <thead><tr><th></th><th class="v">all Sonnet</th><th class="v">with Haiku</th></tr></thead>
@@ -116,21 +116,21 @@ footer { margin-top: 72px; font: 0.78rem var(--mono); color: var(--muted); }
     </tbody>
   </table>
   </div>
-  <p>Caching was what I didn't expect. Sonnet cached the prompts (about 2,000 tokens each), so once the app is busy most calls pay a tenth of the input price. Haiku cached none of its 20 calls. Haiku only wins when the app is quiet; the break-even is roughly 19 cached calls in 20.</p>
-  <p>Haiku was also twice as fast, but on two steps it asked several questions at once and skipped a line the prompt requires. I recommended keeping Sonnet and trialling Haiku on one step, then checking real spend after a week.</p>
+  <p>I didn't expect caching to decide it. Sonnet cached the prompts (about 2,000 tokens each), so once the app is busy most calls pay a tenth of the input price. Haiku cached none of its 20 calls, which means it's only cheaper when the app is quiet. Break-even is roughly 19 cached calls in 20.</p>
+  <p>Haiku was twice as fast. On two steps, though, it asked several questions at once and skipped a line the prompt requires. I recommended keeping Sonnet and trialling Haiku on one step, then checking real spend after a week.</p>
   <p>Before that I audited the product's safety guardrails across its 18 model routes, closed four gaps, and pinned the fixes with a 70-case test set of distress phrasings, from explicit to indirect to harmless.</p>
 </section>
 
 <section id="open">
   <h2>03 · Next</h2>
-  <h3>Going much cheaper with open-weight models</h3>
-  <p>Sonnet against Haiku only compares two prices from one company. Open-weight models like Qwen, DeepSeek and Kimi are priced far lower per token, and I can run them myself. I already do: I started on my RTX 2080 (8 GB of VRAM, too small and too slow), then moved to rented A40 and A6000 GPUs on RunPod, from about £0.50 an hour, running Qwen 27B through Ollama and Open WebUI.</p>
-  <p>The next test reruns the same 40 calls against open-weight models, two ways:</p>
+  <h3>Trying open-weight models</h3>
+  <p>Sonnet against Haiku is two prices from one company. Open-weight models like Qwen, DeepSeek and Kimi cost less per token, and I can run them myself. I already do. I started on my RTX 2080, but 8 GB of VRAM was too small and too slow, so I moved to rented A40 and A6000 GPUs on RunPod (from about £0.50 an hour) running Qwen 27B through Ollama and Open WebUI.</p>
+  <p>I haven't run the comparison yet. The plan is to rerun the same 40 calls against open-weight models two ways:</p>
   <ul>
     <li>through hosted APIs that charge per token, and</li>
     <li>on a rented GPU, where the bill is per hour whether anyone uses the app or not.</li>
   </ul>
-  <p>What I'll measure is the same as before: cost per user journey, and whether the replies keep the prompt's rules. The safety steps stay on the strongest model unless something else matches it on the 70-case test. For a coaching product holding personal stories, where the data goes matters as much as the price, so that's part of the comparison too.</p>
+  <p>I'll measure the same things as before: cost per user journey, and whether the replies keep the prompt's rules. The safety steps stay on the strongest model unless something else matches it on the 70-case test. People tell this product personal stories, so where their data goes is part of the comparison too.</p>
 </section>
 
 <section id="room">
@@ -140,14 +140,14 @@ footer { margin-top: 72px; font: 0.78rem var(--mono); color: var(--muted); }
     <img src="img/room.jpg" alt="Night-time render of the room model: a desk with two glowing monitors, one showing the room itself in Blender, shelves above and a chair in front." width="720" height="1280">
     <figcaption>A render, not a photo. Blender, Cycles, night lighting.</figcaption>
   </figure>
-  <p>Before anything was built I talked it through with Claude: Three.js or Blender, what "done" looks like, which measurements matter. Then an agent worked from tour footage and my photos, and built the room to my real measurements (the desk is 80 cm). It made an in-browser Three.js model and a Python script, about 1,000 lines, that rebuilds the room in Blender and renders it.</p>
-  <p>Next I want to simulate heat spreading through the room with the heat equation, which is the same maths my tutor drilled me on.</p>
+  <p>Before anything got built I talked it through with Claude: Three.js or Blender, what "done" should look like, and which measurements to take. Then an agent worked from tour footage and my photos and built the room to my real measurements (the desk is 80 cm). It made an in-browser Three.js model, plus a Python script of about 1,000 lines that rebuilds the room in Blender and renders it.</p>
+  <p>It isn't finished. Next I want to simulate heat spreading through the room with the heat equation, the same maths the tutor has been drilling me on.</p>
 </section>
 
 <section id="habits">
   <h2>05 · Habits</h2>
   <h3>Two things I do every time</h3>
-  <p>When a plan matters, I take it to a fresh chat. A long chat starts agreeing with me; a new one has no stake in it. The fresh chat that reviewed my internship plan pointed out that application deadlines were already closing while I was planning to build first.</p>
+  <p>If a plan is important, I take it to a fresh chat. A long chat starts agreeing with me, and a new one has no stake in it. When a fresh chat reviewed my internship plan, it pointed out that application deadlines were already closing while I was still planning to build things first.</p>
   <p>I check confident answers against the source. A model told me tickets for a gig were still on sale. The official site said sold out.</p>
 </section>
 
