@@ -104,7 +104,7 @@ footer { margin-top: 72px; font: 0.78rem var(--mono); color: var(--muted); }
 <section id="models">
   <h2>02 · Work</h2>
   <h3>The cheaper model cost more once the app was busy</h3>
-  <p>At WikiFlow I work on an LLM coaching product that runs every step on Claude Sonnet 4.6. I wanted to know if the lighter steps could move to Haiku 4.5, so I ran both on the product's real prompts, through its own code. It took 40 calls and cost 14 cents.</p>
+  <p>At WikiFlow I work on an LLM coaching product. In October 2026 it ran every step on Claude Sonnet 4.6, and I wanted to know if the lighter steps could move to Haiku 4.5, the cheaper model from the same generation. So I ran both on the product's real prompts, through its own code. It took 40 calls and cost 14 cents.</p>
   <div class="table-wrap">
   <table>
     <thead><tr><th></th><th class="v">all Sonnet</th><th class="v">with Haiku</th></tr></thead>
@@ -118,6 +118,7 @@ footer { margin-top: 72px; font: 0.78rem var(--mono); color: var(--muted); }
   </div>
   <p>I didn't expect caching to decide it. Sonnet cached the prompts (about 2,000 tokens each), so once the app is busy most calls pay a tenth of the input price. Haiku cached none of its 20 calls. I found out why afterwards: Anthropic won't cache a Haiku 4.5 prompt under 4,096 tokens, and it doesn't tell you. So it's only cheaper when the app is quiet. Break-even is roughly 19 cached calls in 20.</p>
   <p>Haiku was twice as fast. On two steps, though, it asked several questions at once and skipped a line the prompt requires. I recommended keeping Sonnet and trialling Haiku on one step, then checking real spend after a week.</p>
+  <p>Newer Claude models have come out since, so these exact numbers are dated. The test reruns on any model, and the caching catch is worth checking again on every new one.</p>
   <p>Before that I audited the product's safety guardrails across its 18 model routes, closed four gaps, and pinned the fixes with a 70-case test set of distress phrasings, from explicit to indirect to harmless.</p>
 </section>
 
