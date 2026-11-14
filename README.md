@@ -2,7 +2,7 @@
 
 This is a Claude project that tutors me through MATU9LB, the third-year Ordinary and Partial Differential Equations module at the University of Stirling. Chats in a Claude project share no memory, so the tutor keeps its memory in files: a learning profile, a progress tracker and dated handovers. Every new chat reads them first and picks up where the last one stopped.
 
-I got 100% on Class Test 1. The Class Test 2 result is due in December. That's one student on one module, so it isn't a controlled study and doesn't prove much on its own.
+I got 100% on Class Test 1. The Class Test 2 result is due in December. That's one student on one module, so it isn't a controlled study and doesn't prove much on its own. The tutor was already running before that test: the oldest handover in the project is dated 8 October, the day before it. The `ct2-*` files came later, for the second test.
 
 The repo has the write-up, a template you can copy, and real excerpts from the live project.
 
