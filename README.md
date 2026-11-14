@@ -45,7 +45,7 @@ The tutor ticks off the progress file after each finished item. At the end of a 
 
 ## The learning profile
 
-`how-alex-learns.md` is titled "How to tutor Alex (the method that got 100/100 on CT1)". The tutor writes it and I correct it. It has:
+`how-alex-learns.md` is the learning profile. The tutor writes it and I correct it. It has:
 
 - the hard rules. Each one went in after a fresh chat broke it and I corrected it, so a lot of them are dated and quote what I said
 - a fixed teaching loop: core idea in 2 to 3 lines, one analogy that fits the maths, one tiny worked example, one question of the same shape, then stop and wait

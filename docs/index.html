@@ -50,6 +50,11 @@ th { font: 500 0.75rem var(--mono); color: var(--muted); }
 td.v, th.v { text-align: right; font-family: var(--mono); white-space: nowrap; }
 ul { padding-left: 20px; margin: 0 0 14px; }
 li { margin-bottom: 6px; }
+.bars { margin: 18px 0 10px; }
+.bar-row { display: flex; align-items: center; gap: 10px; font: 0.8rem var(--mono); margin-bottom: 6px; }
+.bar-row .m { width: 2.4em; color: var(--muted); }
+.bar-row .b { height: 14px; background: var(--mark); border-radius: 2px; max-width: calc(100% - 7em); }
+.bar-row .v { color: var(--muted); }
 footer { margin-top: 72px; font: 0.78rem var(--mono); color: var(--muted); }
 @media (max-width: 480px) { .intro { font-size: 1.08rem; } h3 { font-size: 1.25rem; } }
 </style>
@@ -67,6 +72,7 @@ footer { margin-top: 72px; font: 0.78rem var(--mono); color: var(--muted); }
     <a href="#models">models</a>
     <a href="#open">open-weight</a>
     <a href="#room">room</a>
+    <a href="#usage">usage</a>
   </div>
 </header>
 
@@ -124,14 +130,22 @@ footer { margin-top: 72px; font: 0.78rem var(--mono); color: var(--muted); }
 
 <section id="open">
   <h2>03 · Next</h2>
-  <h3>Trying open-weight models</h3>
-  <p>Sonnet against Haiku is two prices from one company. Open-weight models like Qwen, DeepSeek and Kimi cost less per token, and I can run them myself. I already do. I started on my RTX 2080, but 8 GB of VRAM was too small and too slow, so I moved to rented A40 and A6000 GPUs on RunPod (from about £0.50 an hour) running Qwen 27B through Ollama and Open WebUI.</p>
-  <p>I haven't run the comparison yet. The plan is to rerun the same 40 calls against open-weight models two ways:</p>
-  <ul>
-    <li>through hosted APIs that charge per token, and</li>
-    <li>on a rented GPU, where the bill is per hour whether anyone uses the app or not.</li>
-  </ul>
-  <p>I'll measure the same things as before: cost per user journey, and whether the replies keep the prompt's rules. The safety steps stay on the strongest model unless something else matches it on the 70-case test. People tell this product personal stories, so where their data goes is part of the comparison too.</p>
+  <h3>Cheaper models, and where the data goes</h3>
+  <p>Sonnet against Haiku is two prices from one company. Open-weight models like Qwen and DeepSeek cost far less per token. I priced the same user journey with them on the light steps and Sonnet kept on everything else (prices from the providers' own pages, 13 Nov 2026, not yet tested for quality):</p>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th></th><th class="v">busy</th><th class="v">quiet</th></tr></thead>
+    <tbody>
+      <tr><td>All Sonnet (today)</td><td class="v">$0.71</td><td class="v">$1.10</td></tr>
+      <tr><td>Light steps on DeepSeek V4.1 Flash</td><td class="v">$0.62</td><td class="v">$0.78</td></tr>
+      <tr><td>Light steps on Qwen3.8-27B</td><td class="v">$0.63</td><td class="v">$0.77</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>So the light steps alone save 12 to 30 percent. The big savings only come from moving the heavy steps too, and the safety steps don't move unless a model passes the same 70-case test.</p>
+  <p>The bigger question is where the data goes. People tell this product their life stories. DeepSeek's own API runs in China and can train on what you send unless you opt out, so that's out. But the model isn't the problem, the host is. The same open weights can run on a server in the EU, or on my own rented GPU, where no third party sees anything.</p>
+  <p>That last option is what I already do for fun. I started on my RTX 2080, but 8 GB of VRAM was too small and too slow, so I moved to rented A40 and A6000 GPUs on RunPod (from about £0.50 an hour), running Qwen 27B through Ollama. Ollama gives you an OpenAI-style API, so the product could call it like any provider. The catch is cost: an always-on GPU is about $430 a month, which only beats per-token pricing at a few thousand journeys a month. And Ollama is built for one user; for real traffic I'd switch to vLLM.</p>
+  <p>I've written a harness that reruns the 40-call test against any of these. I haven't run it on a real model yet.</p>
 </section>
 
 <section id="room">
@@ -145,8 +159,24 @@ footer { margin-top: 72px; font: 0.78rem var(--mono); color: var(--muted); }
   <p>It isn't finished. Next I want to simulate heat spreading through the room with the heat equation, the same maths the tutor has been drilling me on.</p>
 </section>
 
+<section id="usage">
+  <h2>05 · Usage</h2>
+  <h3>I use it every day, mostly not for work</h3>
+  <p>Work doesn't make me use Claude. I just do, for uni, side projects, and things like the room. These are my Claude chats per month in 2026:</p>
+  <div class="bars" role="img" aria-label="Claude chats per month, April to October 2026: 275, 250, 312, 232, 250, 182, 313">
+    <div class="bar-row"><span class="m">Apr</span><span class="b" style="width:87.9%"></span><span class="v">275</span></div>
+    <div class="bar-row"><span class="m">May</span><span class="b" style="width:79.9%"></span><span class="v">250</span></div>
+    <div class="bar-row"><span class="m">Jun</span><span class="b" style="width:99.7%"></span><span class="v">312</span></div>
+    <div class="bar-row"><span class="m">Jul</span><span class="b" style="width:74.1%"></span><span class="v">232</span></div>
+    <div class="bar-row"><span class="m">Aug</span><span class="b" style="width:79.9%"></span><span class="v">250</span></div>
+    <div class="bar-row"><span class="m">Sep</span><span class="b" style="width:58.1%"></span><span class="v">182</span></div>
+    <div class="bar-row"><span class="m">Oct</span><span class="b" style="width:100.0%"></span><span class="v">313</span></div>
+  </div>
+  <p class="small">1,814 chats from April to October, about eight a day.</p>
+</section>
+
 <section id="habits">
-  <h2>05 · Habits</h2>
+  <h2>06 · Habits</h2>
   <h3>Two things I do every time</h3>
   <p>If a plan is important, I take it to a fresh chat. A long chat starts agreeing with me, and a new one has no stake in it. When a fresh chat reviewed my internship plan, it pointed out that application deadlines were already closing while I was still planning to build things first.</p>
   <p>I check confident answers against the source. A model told me tickets for a gig were still on sale. The official site said sold out.</p>
