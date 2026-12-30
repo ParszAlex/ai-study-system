@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Alex Parszewski</title>
-<meta name="description" content="Things I've built by directing AI agents, with the files and numbers behind them.">
+<title>How I work with AI | Alex Parszewski</title>
+<meta name="description" content="How I direct AI coding agents and check their work, with real examples and numbers.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
@@ -64,53 +64,31 @@ footer { margin-top: 72px; font: 0.78rem var(--mono); color: var(--muted); }
 
 <header>
   <h1>Alex Parszewski</h1>
-  <p class="intro">I'm a third-year Computing Science and Maths student at Stirling. I don't hand-write much code. I direct AI agents like Claude Code, then read, test and ship what they make. This page is a few of those things, with the files and numbers.</p>
+  <p class="intro">I build software by directing AI coding agents like Claude Code. I decide what gets built, review what comes back and test it before I trust it. Here's how that works, with real examples.</p>
+  <p>I'm in third year of Computing Science and Mathematics at Stirling, graduating in 2028, and a part-time software engineer at WikiFlow. I'm looking for a summer 2027 internship.</p>
   <div class="links">
-    <a href="https://github.com/ParszAlex/ai-study-system">github</a>
+    <a href="https://github.com/ParszAlex">github</a>
     <a href="mailto:alexparsz@icloud.com">alexparsz@icloud.com</a>
+    <a href="#how">how I work</a>
+    <a href="#models">model test</a>
     <a href="#tutor">tutor</a>
-    <a href="#models">models</a>
-    <a href="#open">open-weight</a>
     <a href="#room">room</a>
-    <a href="#usage">usage</a>
   </div>
 </header>
 
-<section id="tutor">
-  <h2>01 · Study</h2>
-  <h3>A maths tutor that remembers how I learn</h3>
-  <p>Long chats with a model go bad. They get slow, forget the early instructions and start agreeing with you. A new chat fixes that, but it starts from zero and makes the mistakes you corrected yesterday.</p>
-  <p>So the tutor for my differential equations module keeps its memory in files. Claude pulled the lecture notes and tutorial sheets I had on Canvas into a project, and the tutor writes and maintains everything in <code>claude/</code>:</p>
-<pre>claude/
-├── how-alex-learns.md          <span class="c"># 8.1 kB, read first, every chat</span>
-├── ct2-progress.md             <span class="c"># ticked off after each topic</span>
-├── ct2-scope-and-plan.md
-├── handover-2026-10-08.md      <span class="c"># where the last session stopped</span>
-├── handover-2026-11-13.md
-└── project-instructions-ct2.md</pre>
-  <p>Every new chat reads the profile, then the progress file, then the newest handover. Its first message is one line on where we are and one small step.</p>
-  <p>The profile does most of the work. When a fresh chat does something that doesn't work for me, I say so, and it writes the fix down as a dated rule with my words in it. Thirteen so far. Here are four, copied straight from the file:</p>
-
-  <div class="rule"><b>1.</b> FIRST MESSAGE of a new chat: one line saying where we are, then ONE tiny step. No re-derivation, no worked example dump, no recap of last session. (12 Nov 12:07: first message re-showed a 4-line derivation plus a new question; he said "you've went too fast, I don't think you really read how Alex learns".)</div>
-  <div class="rule"><b>3.</b> SHORT. Under about 8 lines of prose per message. One idea. He said "there's so much text on the screen, I'm losing focus" and "you've sort of said too much yap again".</div>
-  <div class="rule"><b>11.</b> NO REDOING whole questions. Redoing becomes memory, not learning. Fixing a single line inside an attempt is fine; for practice always give a FRESH question.</div>
-  <div class="rule"><b>13.</b> (13 Nov) Don't show a chart that differs from what he should draw. The chart tool joins points with straight lines; a 5-point chart then "draw it smooth on paper" read to him as the tutor being wrong. Use many points (21) or no chart.</div>
-
-  <p>It also keeps the analogies that clicked, a log of the slips I keep making, a six-line layout for heat-equation exam answers, and a note that I dictate, so "close" probably means cos.</p>
-
-  <figure>
-    <img src="img/tutor-files.png" alt="The Claude project's file panel with the claude folder open, next to the learning profile titled How to tutor Alex." loading="lazy" width="1150" height="758">
-    <figcaption>The real project, 13 Nov 2026.</figcaption>
-  </figure>
-
-  <div class="score"><span class="big">100%</span><span>Class Test 1. Class Test 2 result due December.</span></div>
-  <p class="small">That's one student on one module, so on its own it doesn't prove much. The write-up and a template you can copy are in the <a href="https://github.com/ParszAlex/ai-study-system#readme">repo</a>.</p>
+<section id="how">
+  <h2>01 · Method</h2>
+  <h3>The agent writes the code. I'm responsible for it.</h3>
+  <p><strong>Before.</strong> For anything big I get a written design first: what it should do, what could go wrong and what "done" looks like. If the plan matters I take it to a fresh chat, because a long one starts agreeing with me.</p>
+  <p><strong>During.</strong> I keep each job small enough to review. The agent works on its own branch, so a bad idea is easy to throw away.</p>
+  <p><strong>After.</strong> The product I work on has more than 3,300 automated checks, and every change goes through them. I also check the checks. Our build server was once showing green while the full test job failed underneath, because that job was allowed to fail. Now a failure counts.</p>
+  <p><strong>Safety.</strong> I audited the product's guardrails across all 18 routes that call a model and closed four gaps. The fixes are covered by 70 test messages, from explicit to indirect to harmless.</p>
 </section>
 
 <section id="models">
   <h2>02 · Work</h2>
-  <h3>The cheaper model cost more once the app was busy</h3>
-  <p>At WikiFlow I work on an LLM coaching product. It was built on Claude Sonnet 4.6 and still pinned to it in October 2026. Switching the whole product to a newer model means re-checking every prompt and guardrail, so first I asked a smaller question: could the lighter steps move to Haiku 4.5, the cheap model from the same generation? So I ran both on the product's real prompts, through its own code. It took 40 calls and cost 14 cents.</p>
+  <h3>The cheaper model would have cost more</h3>
+  <p>WikiFlow's AI coaching product runs on Claude Sonnet 4.6. I wanted to know if four lighter steps could move to Haiku 4.5, a cheaper model. So I ran both on the product's own prompts: 40 calls, 14 cents.</p>
   <div class="table-wrap">
   <table>
     <thead><tr><th></th><th class="v">all Sonnet</th><th class="v">with Haiku</th></tr></thead>
@@ -122,30 +100,37 @@ footer { margin-top: 72px; font: 0.78rem var(--mono); color: var(--muted); }
     </tbody>
   </table>
   </div>
-  <p>I didn't expect caching to decide it. Sonnet cached the prompts (about 2,000 tokens each), so once the app is busy most calls pay a tenth of the input price. Haiku cached none of its 20 calls. I found out why afterwards: Haiku 4.5's minimum cacheable prompt is 4,096 tokens (Sonnet's is 1,024). It's in the docs, but the API returns no error when it skips caching, so I hadn't noticed. So it's only cheaper when the app is quiet. Break-even is roughly 19 cached calls in 20.</p>
-  <p>Haiku was twice as fast. On two steps, though, it asked several questions at once and skipped a line the prompt requires. I recommended keeping Sonnet and trialling Haiku on one step, then checking real spend after a week.</p>
-  <p>Sonnet 5.5 and Haiku 5.5 were already out by then (late September and 7 October). They're the obvious next test, and the caching finding is why: Haiku 5.5 caches prompts from 512 tokens, so the thing that sank Haiku 4.5 here shouldn't apply. The same harness reruns it.</p>
-  <p>Before that I audited the product's safety guardrails across its 18 model routes, closed four gaps, and pinned the fixes with a 70-case test set of distress phrasings, from explicit to indirect to harmless.</p>
+  <p>Caching decided it. Sonnet reuses the long instructions at the start of each prompt for a tenth of the price. Haiku 4.5 only does that above 4,096 tokens, and ours were about 2,000. The API doesn't tell you when it skips caching, so I only found out by looking into why the numbers were odd.</p>
+  <p>Haiku was twice as fast, but on two steps it broke the prompt's rules. I recommended keeping Sonnet, trying Haiku on one step and looking at a week of real spending. With 20 calls a model, a gap of four cents isn't enough to decide on.</p>
+  <p>Haiku 5.5 caches from 512 tokens, so it's the obvious next test.</p>
 </section>
 
-<section id="open">
-  <h2>03 · Next</h2>
-  <h3>Cheaper models, and where the data goes</h3>
-  <p>Sonnet against Haiku is two prices from one company. Open-weight models like Qwen and DeepSeek cost far less per token. I priced the same user journey with them on the light steps and Sonnet kept on everything else (prices from the providers' own pages, 13 Nov 2026, not yet tested for quality):</p>
-  <div class="table-wrap">
-  <table>
-    <thead><tr><th></th><th class="v">busy</th><th class="v">quiet</th></tr></thead>
-    <tbody>
-      <tr><td>All Sonnet (today)</td><td class="v">$0.71</td><td class="v">$1.10</td></tr>
-      <tr><td>Light steps on DeepSeek V4.1 Flash</td><td class="v">$0.62</td><td class="v">$0.78</td></tr>
-      <tr><td>Light steps on Qwen3.8-27B</td><td class="v">$0.63</td><td class="v">$0.77</td></tr>
-    </tbody>
-  </table>
-  </div>
-  <p>So the light steps alone save 12 to 30 percent. The big savings only come from moving the heavy steps too, and the safety steps don't move unless a model passes the same 70-case test.</p>
-  <p>The bigger question is where the data goes. People tell this product their life stories. DeepSeek's own API runs in China and can train on what you send unless you opt out, so that's out. But the model isn't the problem, the host is. The same open weights can run on a server in the EU, or on my own rented GPU, where no third party sees anything.</p>
-  <p>That last option is what I already do for fun. I started on my RTX 2080, but 8 GB of VRAM was too small and too slow, so I moved to rented A40 and A6000 GPUs on RunPod (from about £0.50 an hour), running Qwen 27B through Ollama. Ollama gives you an OpenAI-style API, so the product could call it like any provider. The catch is cost: an always-on GPU is about $430 a month, which only beats per-token pricing at a few thousand journeys a month. And Ollama is built for one user; for real traffic I'd switch to vLLM.</p>
-  <p>I've written a harness that reruns the 40-call test against any of these. I haven't run it on a real model yet.</p>
+<section id="tutor">
+  <h2>03 · Study</h2>
+  <h3>A maths tutor that remembers how I learn</h3>
+  <p>Long chats with a model go bad. They get slow, forget the early instructions and start agreeing with you. A new chat fixes that, but it starts from zero and makes the mistakes you corrected yesterday.</p>
+  <p>So the tutor for my differential equations module keeps its memory in files. Claude pulled the lecture notes and tutorial sheets I had on Canvas into a project, and the tutor writes and maintains everything in <code>claude/</code>:</p>
+<pre>claude/
+├── how-alex-learns.md          <span class="c"># 8.1 kB, read first, every chat</span>
+├── ct2-progress.md             <span class="c"># ticked off after each topic</span>
+├── ct2-scope-and-plan.md
+├── handover-2026-10-08.md      <span class="c"># where the last session stopped</span>
+├── handover-2026-11-13.md
+└── project-instructions-ct2.md</pre>
+  <p>Every new chat reads the profile, then the progress file, then the newest handover. Its first message is one line on where we are and one small step.</p>
+  <p>The profile does most of the work. When a fresh chat does something that doesn't work for me, I say so, and it writes the fix down as a dated rule with my words in it. Thirteen so far. Here are two, copied straight from the file:</p>
+
+  <div class="rule"><b>1.</b> FIRST MESSAGE of a new chat: one line saying where we are, then ONE tiny step. No re-derivation, no worked example dump, no recap of last session. (12 Nov 12:07: first message re-showed a 4-line derivation plus a new question; he said "you've went too fast, I don't think you really read how Alex learns".)</div>
+  <div class="rule"><b>3.</b> SHORT. Under about 8 lines of prose per message. One idea. He said "there's so much text on the screen, I'm losing focus" and "you've sort of said too much yap again".</div>
+
+  <p>It also keeps the analogies that clicked, a log of the slips I keep making, a six-line layout for heat-equation exam answers, and a note that I dictate, so "close" probably means cos.</p>
+
+  <figure>
+    <img src="img/tutor-files.png" alt="The Claude project's file panel with the claude folder open, next to the learning profile titled How to tutor Alex." loading="lazy" width="1150" height="758">
+    <figcaption>The real project, 13 Nov 2026.</figcaption>
+  </figure>
+
+  <p>The write-up and a template you can copy are in the <a href="https://github.com/ParszAlex/ai-study-system#readme">repo</a>.</p>
 </section>
 
 <section id="room">
@@ -156,33 +141,17 @@ footer { margin-top: 72px; font: 0.78rem var(--mono); color: var(--muted); }
     <figcaption>A render, not a photo. Blender, Cycles, night lighting.</figcaption>
   </figure>
   <p>Before anything got built I talked it through with Claude: Three.js or Blender, what "done" should look like, and which measurements to take. Then an agent worked from tour footage and my photos and built the room to my real measurements (the desk is 80 cm). It made an in-browser Three.js model, plus a Python script of about 1,000 lines that rebuilds the room in Blender and renders it.</p>
-  <p>It isn't finished. Next I want to simulate heat spreading through the room with the heat equation, the same maths the tutor has been drilling me on.</p>
+  <p><a href="https://parszalex.github.io/room-model/">Walk round it in your browser</a>, or read the <a href="https://github.com/ParszAlex/room-model">code</a>.</p>
 </section>
 
 <section id="usage">
-  <h2>05 · Usage</h2>
-  <h3>I use it every day, mostly not for work</h3>
-  <p>Work doesn't make me use Claude. I just do, for uni, side projects, and things like the room. These are my Claude chats per month in 2026:</p>
-  <div class="bars" role="img" aria-label="Claude chats per month, April to October 2026: 275, 250, 312, 232, 250, 182, 313">
-    <div class="bar-row"><span class="m">Apr</span><span class="b" style="width:87.9%"></span><span class="v">275</span></div>
-    <div class="bar-row"><span class="m">May</span><span class="b" style="width:79.9%"></span><span class="v">250</span></div>
-    <div class="bar-row"><span class="m">Jun</span><span class="b" style="width:99.7%"></span><span class="v">312</span></div>
-    <div class="bar-row"><span class="m">Jul</span><span class="b" style="width:74.1%"></span><span class="v">232</span></div>
-    <div class="bar-row"><span class="m">Aug</span><span class="b" style="width:79.9%"></span><span class="v">250</span></div>
-    <div class="bar-row"><span class="m">Sep</span><span class="b" style="width:58.1%"></span><span class="v">182</span></div>
-    <div class="bar-row"><span class="m">Oct</span><span class="b" style="width:100.0%"></span><span class="v">313</span></div>
-  </div>
-  <p class="small">1,814 chats from April to October, about eight a day.</p>
+  <h2>05 · Everyday</h2>
+  <h3>I use it because I like it</h3>
+  <p>I had 1,814 Claude chats between April and October 2026, about eight a day, mostly not for work. I've also run Qwen 27B, an open-weight model, on rented GPU servers to see what it takes to host one yourself.</p>
+  <p>It still gets things wrong. A model once told me tickets for a gig were on sale when the official site said sold out. If an answer matters, I check it against the source.</p>
 </section>
 
-<section id="habits">
-  <h2>06 · Habits</h2>
-  <h3>Two things I do every time</h3>
-  <p>If a plan is important, I take it to a fresh chat. A long chat starts agreeing with me, and a new one has no stake in it. When a fresh chat reviewed my internship plan, it pointed out that application deadlines were already closing while I was still planning to build things first.</p>
-  <p>I check confident answers against the source. A model told me tickets for a gig were still on sale. The official site said sold out.</p>
-</section>
-
-<footer>Last updated November 2026.</footer>
+<footer>Last updated December 2026.</footer>
 
 </main>
 </body>
